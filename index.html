@@ -416,7 +416,8 @@
         // إعدادات الربط السحابي Supabase
         const SUPABASE_URL = 'https://koalvpmtcmbrihwttzlf.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_zdwA1LHMHNHOG1_O-P2Lsw_cSZm8a3q';
-        const PLATFORM_RECORD_ID = 'fatima_platform_main';
+        const PLATFORM_RECORD_ID = 'fatima_social_excellence_1448';
+        const PLATFORM_TABLE_NAME = 'platform_state_1448';
         const STORAGE_BUCKET = 'task-images';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -446,7 +447,7 @@
         ];
         const GRADE_NAMES = { grade4: 'الصف الرابع الابتدائي', grade5: 'الصف الخامس الابتدائي', grade6: 'الصف السادس الابتدائي' };
 
-        const STORAGE_KEY = 'fatima_social_studies_platform_v8';
+        const STORAGE_KEY = 'fatima_social_studies_platform_1448_v9';
         const AUTH_STORAGE_KEY = 'fatima_social_studies_admin_auth_v8';
         const LIKES_STORAGE_KEY = 'fatima_social_studies_visitor_likes_v1';
 
@@ -514,12 +515,61 @@
             };
         }
 
+        function normalizeAppState(rawState) {
+            const def = getDefaultState();
+            if (!rawState || typeof rawState !== 'object') return def;
+            const merged = {
+                infoContent: { ...def.infoContent, ...(rawState.infoContent || {}) },
+                grades: {}
+            };
+            ['grade4', 'grade5', 'grade6'].forEach(gKey => {
+                const defGrade = def.grades[gKey];
+                const srcGrade = (rawState.grades && rawState.grades[gKey]) ? rawState.grades[gKey] : null;
+                if (!srcGrade || !Array.isArray(srcGrade.tasks) || srcGrade.tasks.length === 0) {
+                    merged.grades[gKey] = defGrade;
+                } else {
+                    const cleanTasks = srcGrade.tasks.map((t, tIdx) => {
+                        const baseTask = createDefaultTask(gKey);
+                        const srcTeams = Array.isArray(t.teams) ? t.teams : [];
+                        const cleanTeams = Array.from({ length: 6 }, (_, i) => {
+                            const defTeam = createDefaultTeam(i);
+                            const st = srcTeams[i] || {};
+                            return {
+                                id: st.id || defTeam.id,
+                                name: st.name || defTeam.name,
+                                members: { ...defTeam.members, ...(st.members || {}) },
+                                scores: { ...defTeam.scores, ...(st.scores || {}) },
+                                taskImage: st.taskImage || '',
+                                likesCount: Number(st.likesCount) || 0
+                            };
+                        });
+                        return {
+                            id: t.id || `${baseTask.id}_${tIdx + 1}`,
+                            title: t.title || baseTask.title,
+                            day: Number(t.day) || baseTask.day,
+                            month: t.month || baseTask.month,
+                            year: '1448هـ',
+                            teams: cleanTeams
+                        };
+                    });
+                    const validActive = cleanTasks.some(t => t.id === srcGrade.activeTaskId)
+                        ? srcGrade.activeTaskId
+                        : cleanTasks[0].id;
+                    merged.grades[gKey] = {
+                        activeTaskId: validActive,
+                        tasks: cleanTasks
+                    };
+                }
+            });
+            return merged;
+        }
+
         let appState = loadLocalAppState();
 
         function loadLocalAppState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                return raw ? JSON.parse(raw) : getDefaultState();
+                return raw ? normalizeAppState(JSON.parse(raw)) : getDefaultState();
             } catch (e) {
                 return getDefaultState();
             }
@@ -538,14 +588,14 @@
                 badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-red-950/80 text-red-200 border border-red-400/40';
                 badge.innerHTML = `<i data-lucide="cloud-off" class="w-3.5 h-3.5 text-red-400"></i> ${text}`;
             }
-            lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
         }
 
         async function loadFromCloud() {
             try {
                 updateCloudBadge('saving', 'جاري جلب البيانات السحابية...');
                 const { data, error } = await supabaseClient
-                    .from('platform_state')
+                    .from(PLATFORM_TABLE_NAME)
                     .select('state')
                     .eq('id', PLATFORM_RECORD_ID)
                     .maybeSingle();
@@ -553,7 +603,7 @@
                 if (error) throw error;
 
                 if (data && data.state) {
-                    appState = data.state;
+                    appState = normalizeAppState(data.state);
                     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
                     renderAll();
                     updateCloudBadge('synced', 'متصل ومُحدّث سحابياً');
@@ -570,7 +620,7 @@
             try {
                 updateCloudBadge('saving', 'جاري الحفظ في السحابة...');
                 const { error } = await supabaseClient
-                    .from('platform_state')
+                    .from(PLATFORM_TABLE_NAME)
                     .upsert({
                         id: PLATFORM_RECORD_ID,
                         state: appState,
@@ -585,7 +635,7 @@
             } catch (err) {
                 console.error('Supabase save error:', err);
                 updateCloudBadge('error', 'تعذر المزامنة السحابية');
-                if (showAlert) showToast('⚠️ تعذر الحفظ في السحابة، تحققي من اتصال الإنترنت أو حجم البيانات.');
+                if (showAlert) showToast('⚠️ تعذر الحفظ في السحابة: ' + (err && err.message ? err.message : 'تحققي من سياسات الجدول أو الإنترنت'));
                 return false;
             }
         }
@@ -627,7 +677,7 @@
             toast.className = 'bg-royal-950 text-gold-300 border-2 border-gold-500 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-bold';
             toast.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i><span>${message}</span>`;
             container.appendChild(toast);
-            lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
             setTimeout(() => toast.remove(), 3500);
         }
 
@@ -730,7 +780,7 @@
                 modeBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-200';
                 modeBadge.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5"></i> وضع المشاهدة والاستعراض`;
             }
-            lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
         }
 
         function sharePlatformLink() {
@@ -744,7 +794,7 @@
             document.getElementById('info-modal-title').textContent = titles[type];
             document.getElementById('info-modal-body').textContent = appState.infoContent[type];
             openModal('info-modal');
-            lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
         }
 
         function switchGrade(gradeKey) {
@@ -803,7 +853,7 @@
                     </div>
                 `;
             }).join('');
-            lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
         }
 
         function renderTeams() {
@@ -883,7 +933,7 @@
                     </article>
                 `;
             }).join('');
-            lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
         }
 
         async function compressAndUploadImage(e, teamId) {
@@ -1040,7 +1090,7 @@
         function populateHijriSelectors(day = 15, month = 'ربيع الأول') {
             document.getElementById('hijri-day-select').innerHTML = Array.from({length:30}, (_,i)=>`<option value="${i+1}" ${i+1===day?'selected':''}>${i+1}</option>`).join('');
             document.getElementById('hijri-month-select').innerHTML = HIJRI_MONTHS_1448.map(m=>`<option value="${m}" ${m===month?'selected':''}>${m}</option>`).join('');
-            lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
         }
 
         function saveTaskForm(e) {
@@ -1107,7 +1157,7 @@
         function importBackupJSON(e) {
             const r = new FileReader();
             r.onload = function(evt) {
-                appState = JSON.parse(evt.target.result);
+                appState = normalizeAppState(JSON.parse(evt.target.result));
                 saveAppState(true, true);
                 renderAll();
                 closeModal('backup-modal');
@@ -1115,12 +1165,12 @@
             r.readAsText(e.target.files[0]);
         }
 
-        function openModal(id) { document.getElementById(id).classList.add('flex'); document.getElementById(id).classList.remove('hidden'); lucide.createIcons(); }
+        function openModal(id) { document.getElementById(id).classList.add('flex'); document.getElementById(id).classList.remove('hidden'); if (window.lucide) { try { lucide.createIcons(); } catch (e) {} } }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex'); }
 
         window.addEventListener('DOMContentLoaded', () => {
             renderAll();
-            lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
             loadFromCloud();
         });
     </script>
