@@ -417,6 +417,7 @@
         const SUPABASE_URL = 'https://koalvpmtcmbrihwttzlf.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_zdwA1LHMHNHOG1_O-P2Lsw_cSZm8a3q';
         const PLATFORM_RECORD_ID = 'fatima_platform_main';
+        const STORAGE_BUCKET = 'task-images';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         const HIJRI_MONTHS_1448 = ["محرم", "صفر", "ربيع الأول", "ربيع الثاني", "جمادى الأولى", "جمادى الثانية", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
@@ -584,7 +585,7 @@
             } catch (err) {
                 console.error('Supabase save error:', err);
                 updateCloudBadge('error', 'تعذر المزامنة السحابية');
-                if (showAlert) showToast('⚠️ تعذر الحفظ في السحابة، تحققي من اتصال الإنترنت.');
+                if (showAlert) showToast('⚠️ تعذر الحفظ في السحابة، تحققي من اتصال الإنترنت أو حجم البيانات.');
                 return false;
             }
         }
@@ -871,7 +872,7 @@
                                 ` : ''}
 
                                 ${isAdminLoggedIn ? `
-                                    <label class="w-full py-2.5 px-3 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 text-xs font-extrabold cursor-pointer flex items-center justify-center gap-2 transition shadow-sm">
+                                    <label id="upload-label-${team.id}" class="w-full py-2.5 px-3 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 text-xs font-extrabold cursor-pointer flex items-center justify-center gap-2 transition shadow-sm">
                                         <i data-lucide="camera" class="w-4 h-4 text-gold-400"></i>
                                         <span>${taskImg ? 'تغيير صورة الإنجاز فوراً' : 'رفع صورة الإنجاز فوراً'}</span>
                                         <input type="file" accept="image/*" onchange="compressAndUploadImage(event, '${team.id}')" class="hidden">
@@ -885,36 +886,70 @@
             lucide.createIcons();
         }
 
-        function compressAndUploadImage(e, teamId) {
+        async function compressAndUploadImage(e, teamId) {
             if (!isAdminLoggedIn) return;
             const file = e.target.files[0];
             if (!file) return;
+
+            const uploadLabel = document.getElementById(`upload-label-${teamId}`);
+            if (uploadLabel) {
+                uploadLabel.classList.add('opacity-70', 'pointer-events-none');
+                uploadLabel.querySelector('span').textContent = 'جاري رفع الصورة للسحابة...';
+            }
+
             const reader = new FileReader();
             reader.onload = function(evt) {
                 const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 340;
-                    const MAX_HEIGHT = 340;
-                    let width = img.width;
-                    let height = img.height;
+                img.onload = async function() {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        const MAX_WIDTH = 900;
+                        const MAX_HEIGHT = 900;
+                        let width = img.width;
+                        let height = img.height;
 
-                    if (width > height) {
-                        if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
-                    } else {
-                        if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
+                        if (width > height) {
+                            if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+                        } else {
+                            if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.78));
+                        if (!blob) throw new Error('تعذر ضغط الصورة');
+
+                        const task = getActiveTask();
+                        const filePath = `${currentGrade}/${task.id}/${teamId}_${Date.now()}.jpg`;
+
+                        const { error: uploadError } = await supabaseClient.storage
+                            .from(STORAGE_BUCKET)
+                            .upload(filePath, blob, {
+                                contentType: 'image/jpeg',
+                                upsert: true
+                            });
+
+                        if (uploadError) throw uploadError;
+
+                        const { data: publicData } = supabaseClient.storage
+                            .from(STORAGE_BUCKET)
+                            .getPublicUrl(filePath);
+
+                        const publicUrl = publicData && publicData.publicUrl ? publicData.publicUrl : '';
+                        if (!publicUrl) throw new Error('تعذر الحصول على رابط الصورة');
+
+                        const team = task.teams.find(t => t.id === teamId);
+                        team.taskImage = publicUrl;
+                        saveAppState(true, true);
+                        renderTeams();
+                    } catch (err) {
+                        console.error('Storage upload error:', err);
+                        showToast('⚠️ تعذر رفع الصورة إلى task-images. تأكدي من تفعيل سياسات الرفع في Supabase.');
+                        renderTeams();
                     }
-
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.55);
-
-                    const team = getActiveTask().teams.find(t => t.id === teamId);
-                    team.taskImage = dataUrl;
-                    saveAppState(true, true);
-                    renderTeams();
                 };
                 img.src = evt.target.result;
             };
