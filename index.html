@@ -46,7 +46,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
@@ -59,7 +59,7 @@
 
         .geo-pattern-bg {
             background-color: #06291f;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 50%, rgba(212, 160, 36, 0.14) 0%, transparent 45%),
                 radial-gradient(circle at 85% 30%, rgba(25, 125, 96, 0.25) 0%, transparent 50%),
                 url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23d4a024' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Ccircle cx='40' cy='40' r='22'/%3E%3Cpath d='M0 0L80 80M80 0L0 80' stroke-dasharray='3,3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
@@ -92,6 +92,7 @@
             0%, 100% { transform: translateY(0px) rotate(-2deg); }
             50% { transform: translateY(-5px) rotate(2deg); }
         }
+
         .crown-anim {
             animation: floatCrown 3s ease-in-out infinite;
         }
@@ -111,33 +112,35 @@
 </head>
 <body class="subtle-map-bg min-h-screen flex flex-col justify-between selection:bg-gold-300 selection:text-royal-950">
 
+    <!-- حاوية الإشعارات العلوية -->
     <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
 
+    <!-- الهيدر الرئيسي -->
     <header class="geo-pattern-bg text-white border-b-4 border-gold-500 shadow-2xl relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-gold-500/25">
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <button onclick="openInfoModal('vision')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-800/90 hover:bg-royal-700 border border-gold-400/40 text-gold-100 text-xs sm:text-sm font-bold transition shadow-md">
+                    <button type="button" onclick="openInfoModal('vision')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-800/90 hover:bg-royal-700 border border-gold-400/40 text-gold-100 text-xs sm:text-sm font-bold transition shadow-md">
                         <i data-lucide="eye" class="w-4 h-4 text-gold-400"></i>
                         <span>الرؤية</span>
                     </button>
-                    <button onclick="openInfoModal('mission')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-800/90 hover:bg-royal-700 border border-gold-400/40 text-gold-100 text-xs sm:text-sm font-bold transition shadow-md">
+                    <button type="button" onclick="openInfoModal('mission')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-800/90 hover:bg-royal-700 border border-gold-400/40 text-gold-100 text-xs sm:text-sm font-bold transition shadow-md">
                         <i data-lucide="compass" class="w-4 h-4 text-gold-400"></i>
                         <span>الرسالة</span>
                     </button>
-                    <button onclick="openInfoModal('governance')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-800/90 hover:bg-royal-700 border border-gold-400/40 text-gold-100 text-xs sm:text-sm font-bold transition shadow-md">
+                    <button type="button" onclick="openInfoModal('governance')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-800/90 hover:bg-royal-700 border border-gold-400/40 text-gold-100 text-xs sm:text-sm font-bold transition shadow-md">
                         <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
                         <span>حوكمة البيانات</span>
                     </button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <button onclick="sharePlatformLink()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold transition shadow-md">
+                    <button type="button" onclick="sharePlatformLink()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold transition shadow-md">
                         <i data-lucide="share-2" class="w-4 h-4 text-gold-300"></i>
                         <span>مشاركة الرابط</span>
                     </button>
                     <div id="auth-controls-area">
-                        <button onclick="openAuthModal()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 text-xs sm:text-sm font-extrabold transition shadow-lg">
+                        <button type="button" onclick="openAuthModal()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 text-xs sm:text-sm font-extrabold transition shadow-lg">
                             <i data-lucide="lock" class="w-4 h-4"></i>
                             <span>تسجيل الدخول</span>
                         </button>
@@ -168,7 +171,7 @@
                         <i data-lucide="cloud" class="w-3.5 h-3.5 text-gold-400"></i>
                         جاري الاتصال بالسحابة...
                     </span>
-                    <button onclick="manualSaveNow()" class="admin-only hidden inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow">
+                    <button type="button" onclick="manualSaveNow()" class="admin-only hidden inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow">
                         <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
                         مزامنة وحفظ الآن
                     </button>
@@ -177,35 +180,36 @@
         </div>
     </header>
 
+    <!-- المحتوى الرئيسي -->
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 flex-grow">
-        <!-- تبويبات الصفوف -->
+        <!-- تبويبات الصفوف الثلاثة وأدوات التقارير -->
         <section class="royal-card rounded-2xl p-4 sm:p-5 border-2 border-gold-400/40">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <button onclick="switchGrade('grade4')" id="tab-grade4" class="grade-tab flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-extrabold text-sm transition-all shadow-sm">
+                    <button type="button" onclick="switchGrade('grade4')" id="tab-grade4" class="grade-tab flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-extrabold text-sm transition-all shadow-sm">
                         <i data-lucide="award" class="w-5 h-5"></i>
                         <span>الصف الرابع الابتدائي</span>
                     </button>
-                    <button onclick="switchGrade('grade5')" id="tab-grade5" class="grade-tab flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-extrabold text-sm transition-all shadow-sm">
+                    <button type="button" onclick="switchGrade('grade5')" id="tab-grade5" class="grade-tab flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-extrabold text-sm transition-all shadow-sm">
                         <i data-lucide="award" class="w-5 h-5"></i>
                         <span>الصف الخامس الابتدائي</span>
                     </button>
-                    <button onclick="switchGrade('grade6')" id="tab-grade6" class="grade-tab flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-extrabold text-sm transition-all shadow-sm">
+                    <button type="button" onclick="switchGrade('grade6')" id="tab-grade6" class="grade-tab flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-extrabold text-sm transition-all shadow-sm">
                         <i data-lucide="award" class="w-5 h-5"></i>
                         <span>الصف السادس الابتدائي</span>
                     </button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <button onclick="openAnnualLogModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-royal-800 hover:bg-royal-900 text-white text-xs sm:text-sm font-bold transition shadow">
+                    <button type="button" onclick="openAnnualLogModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-royal-800 hover:bg-royal-900 text-white text-xs sm:text-sm font-bold transition shadow">
                         <i data-lucide="folder-kanban" class="w-4 h-4 text-gold-400"></i>
                         <span>سجل المهام السنوي</span>
                     </button>
-                    <button onclick="printGradeReport()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ivory-200 hover:bg-gold-200 text-royal-950 border border-gold-500/40 text-xs sm:text-sm font-extrabold transition shadow-sm">
+                    <button type="button" onclick="printGradeReport()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ivory-200 hover:bg-gold-200 text-royal-950 border border-gold-500/40 text-xs sm:text-sm font-extrabold transition shadow-sm">
                         <i data-lucide="printer" class="w-4 h-4 text-royal-800"></i>
                         <span>طباعة التقرير</span>
                     </button>
-                    <button onclick="downloadGradePDF()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-gold-600 to-gold-500 text-royal-950 text-xs sm:text-sm font-extrabold transition shadow-md">
+                    <button type="button" onclick="downloadGradePDF()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-gold-600 to-gold-500 text-royal-950 text-xs sm:text-sm font-extrabold transition shadow-md">
                         <i data-lucide="file-down" class="w-4 h-4"></i>
                         <span>تنزيل PDF</span>
                     </button>
@@ -213,7 +217,7 @@
             </div>
         </section>
 
-        <!-- المهمة الحالية وتاريخها الهجري 1448هـ -->
+        <!-- المهمة الأدائية وتاريخها الهجري 1448هـ -->
         <section class="royal-card rounded-2xl p-5 sm:p-6 border-r-8 border-r-gold-500 relative overflow-hidden">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="space-y-3 flex-grow">
@@ -222,9 +226,9 @@
                             <i data-lucide="scroll-text" class="w-6 h-6"></i>
                         </div>
                         <div class="flex-grow">
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <span class="text-xs font-extrabold uppercase tracking-wider text-gold-700 bg-gold-100 px-2.5 py-0.5 rounded-md border border-gold-300">المهمة الأدائية</span>
-                                <button onclick="editCurrentTask()" class="admin-only hidden inline-flex items-center gap-1 text-xs font-bold text-royal-800 hover:text-gold-700 bg-ivory-200 px-2.5 py-1 rounded-lg transition">
+                                <button type="button" onclick="editCurrentTask()" class="admin-only hidden inline-flex items-center gap-1 text-xs font-bold text-royal-800 hover:text-gold-700 bg-ivory-200 px-2.5 py-1 rounded-lg transition">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i> تعديل المهمة والتاريخ
                                 </button>
                             </div>
@@ -241,17 +245,17 @@
                 </div>
 
                 <div class="admin-only hidden flex flex-wrap md:flex-col gap-2 shrink-0">
-                    <button onclick="openNewTaskModal()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-royal-800 hover:bg-royal-900 text-white text-xs font-bold transition shadow">
+                    <button type="button" onclick="openNewTaskModal()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-royal-800 hover:bg-royal-900 text-white text-xs font-bold transition shadow">
                         <i data-lucide="plus-circle" class="w-4 h-4 text-gold-400"></i> مهمة جديدة
                     </button>
-                    <button onclick="openBackupModal()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ivory-200 text-royal-950 text-xs font-bold border border-gold-400/50">
+                    <button type="button" onclick="openBackupModal()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ivory-200 text-royal-950 text-xs font-bold border border-gold-400/50">
                         <i data-lucide="database-backup" class="w-4 h-4 text-royal-800"></i> نسخة احتياطية
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- لوحة الصدارة الحماسية مباشرة بعد المهمة -->
+        <!-- منصة الصدارة الحماسية للفرق الستة -->
         <section class="geo-pattern-bg rounded-3xl p-5 sm:p-8 text-white shadow-2xl border-2 border-gold-500/60 relative overflow-hidden">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-gold-400/25 pb-4">
                 <div class="flex items-center gap-3">
@@ -268,10 +272,10 @@
                     <span id="podium-grade-label">الصف الرابع الابتدائي</span>
                 </div>
             </div>
-            <div id="podium-container" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end"></div>
+            <div id="podium-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end"></div>
         </section>
 
-        <!-- أوسمة السلوك الإيجابي والقيم -->
+        <!-- منظومة تعزيز السلوك الإيجابي والقيم الوطنية -->
         <section class="royal-card rounded-2xl p-4 sm:p-5 border border-gold-400/40">
             <div class="flex items-center gap-2.5 mb-3">
                 <div class="w-9 h-9 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center">
@@ -285,7 +289,7 @@
             <div id="values-badges-list" class="flex flex-wrap gap-2"></div>
         </section>
 
-        <!-- شبكة الفرق الستة -->
+        <!-- بطاقات الفرق الستة -->
         <section class="space-y-4">
             <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-xl bg-royal-900 text-gold-400 flex items-center justify-center shadow">
@@ -314,24 +318,25 @@
         </div>
     </footer>
 
-    <!-- النوافذ المنبثقة -->
+    <!-- نافذة الرؤية والرسالة وحوكمة البيانات -->
     <div id="info-modal" class="fixed inset-0 bg-royal-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 border-2 border-gold-500 shadow-2xl relative">
-            <button onclick="closeModal('info-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <button type="button" onclick="closeModal('info-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
             <div class="flex items-center gap-3 mb-4">
                 <div id="info-modal-icon" class="w-12 h-12 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center"></div>
                 <h3 id="info-modal-title" class="text-xl sm:text-2xl font-black text-royal-950"></h3>
             </div>
             <div id="info-modal-body" class="text-royal-800 text-sm sm:text-base leading-relaxed space-y-3 bg-ivory-50 p-4 rounded-2xl border border-gold-300/50"></div>
             <div class="mt-6 flex justify-end">
-                <button onclick="closeModal('info-modal')" class="px-6 py-2.5 rounded-xl bg-royal-900 text-white text-sm font-bold">إغلاق</button>
+                <button type="button" onclick="closeModal('info-modal')" class="px-6 py-2.5 rounded-xl bg-royal-900 text-white text-sm font-bold">إغلاق</button>
             </div>
         </div>
     </div>
 
+    <!-- بوابة تسجيل الدخول للمعلمة المالكة -->
     <div id="auth-modal" class="fixed inset-0 bg-royal-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-2 border-gold-500 shadow-2xl relative">
-            <button onclick="closeModal('auth-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <button type="button" onclick="closeModal('auth-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
             <div class="text-center mb-6">
                 <div class="w-14 h-14 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center mx-auto mb-3 shadow-lg"><i data-lucide="shield-lock" class="w-7 h-7"></i></div>
                 <h3 class="text-xl font-black text-royal-950">بوابة تحكم المعلمة المالكة</h3>
@@ -359,9 +364,10 @@
         </div>
     </div>
 
+    <!-- نافذة تعديل وإضافة المهمة الأدائية -->
     <div id="task-modal" class="fixed inset-0 bg-royal-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border-2 border-gold-500 shadow-2xl relative">
-            <button onclick="closeModal('task-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <button type="button" onclick="closeModal('task-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
             <h3 id="task-modal-heading" class="text-xl font-black text-royal-950 mb-4 flex items-center gap-2"><i data-lucide="scroll-text" class="w-6 h-6 text-gold-600"></i> <span>إدارة المهمة الأدائية</span></h3>
             <form onsubmit="saveTaskForm(event)" class="space-y-4">
                 <input type="hidden" id="task-modal-mode" value="edit">
@@ -379,47 +385,60 @@
         </div>
     </div>
 
+    <!-- نافذة معاينة صورة الإنجاز -->
     <div id="image-modal" class="fixed inset-0 bg-royal-950/85 backdrop-blur-sm z-[120] hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-4 border-2 border-gold-500 shadow-2xl relative text-center">
-            <button onclick="closeModal('image-modal')" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center z-10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <button type="button" onclick="closeModal('image-modal')" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center z-10"><i data-lucide="x" class="w-5 h-5"></i></button>
             <h3 class="text-base font-black text-royal-950 mb-3">صورة إنجاز الفريق</h3>
             <img id="modal-preview-img" src="" class="max-h-[70vh] mx-auto rounded-2xl object-contain border border-gold-300" alt="صورة إنجاز">
         </div>
     </div>
 
+    <!-- نافذة سجل المهام السنوي -->
     <div id="annual-log-modal" class="fixed inset-0 bg-royal-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 border-2 border-gold-500 shadow-2xl relative max-h-[88vh] flex flex-col">
-            <button onclick="closeModal('annual-log-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <button type="button" onclick="closeModal('annual-log-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
             <h3 class="text-xl font-black text-royal-950 mb-4">سجل المهام والإنجاز على مدار العام (1448هـ)</h3>
             <div id="annual-tasks-list" class="space-y-3 overflow-y-auto pr-1 flex-grow"></div>
             <div class="mt-5 pt-4 border-t flex justify-between items-center">
-                <button onclick="openNewTaskModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-royal-900 text-gold-300 text-xs font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> إضافة مهمة جديدة للصف الحالي</button>
-                <button onclick="closeModal('annual-log-modal')" class="px-6 py-2.5 rounded-xl bg-ivory-200 text-sm font-bold">إغلاق</button>
+                <button type="button" onclick="openNewTaskModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-royal-900 text-gold-300 text-xs font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> إضافة مهمة جديدة للصف الحالي</button>
+                <button type="button" onclick="closeModal('annual-log-modal')" class="px-6 py-2.5 rounded-xl bg-ivory-200 text-sm font-bold">إغلاق</button>
             </div>
         </div>
     </div>
 
+    <!-- نافذة النسخة الاحتياطية -->
     <div id="backup-modal" class="fixed inset-0 bg-royal-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-gold-500 shadow-2xl relative">
-            <button onclick="closeModal('backup-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <button type="button" onclick="closeModal('backup-modal')" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-200 text-royal-900 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
             <h3 class="text-xl font-black text-royal-950 mb-3">نسخة احتياطية للبيانات</h3>
             <div class="space-y-3">
-                <button onclick="exportBackupJSON()" class="w-full py-3 rounded-xl bg-royal-900 text-gold-300 font-bold text-sm shadow">تنزيل ملف بيانات المنصة</button>
+                <button type="button" onclick="exportBackupJSON()" class="w-full py-3 rounded-xl bg-royal-900 text-gold-300 font-bold text-sm shadow">تنزيل ملف بيانات المنصة</button>
                 <label class="w-full py-3 rounded-xl bg-ivory-200 text-royal-950 border border-gold-400 font-bold text-sm cursor-pointer block text-center">استعادة البيانات من ملف<input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden"></label>
             </div>
         </div>
     </div>
 
+    <!-- منطقة التقرير للطباعة و PDF -->
     <div id="printable-report-area" class="hidden bg-white text-black p-8 max-w-[210mm] mx-auto" dir="rtl"></div>
 
     <script>
-        // إعدادات الربط السحابي Supabase
+        // إعدادات الربط السحابي Supabase (ثابتة ومحددة بدقة)
         const SUPABASE_URL = 'https://koalvpmtcmbrihwttzlf.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_zdwA1LHMHNHOG1_O-P2Lsw_cSZm8a3q';
         const PLATFORM_RECORD_ID = 'fatima_platform_main';
         const PLATFORM_TABLE_NAME = 'platform_state';
         const STORAGE_BUCKET = 'task-images';
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // تهيئة عميل Supabase بأمان
+        let supabaseClient = null;
+        try {
+            if (window.supabase && typeof window.supabase.createClient === 'function') {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            }
+        } catch (initErr) {
+            console.error('Supabase initialization error:', initErr);
+        }
 
         const HIJRI_MONTHS_1448 = ["محرم", "صفر", "ربيع الأول", "ربيع الثاني", "جمادى الأولى", "جمادى الثانية", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
         const TEAM_ROLES = [
@@ -445,7 +464,11 @@
             { id: 'mastery', name: 'الإتقان', icon: 'star' },
             { id: 'patriotism', name: 'الانتماء للوطن', icon: 'flag' }
         ];
-        const GRADE_NAMES = { grade4: 'الصف الرابع الابتدائي', grade5: 'الصف الخامس الابتدائي', grade6: 'الصف السادس الابتدائي' };
+        const GRADE_NAMES = {
+            grade4: 'الصف الرابع الابتدائي',
+            grade5: 'الصف الخامس الابتدائي',
+            grade6: 'الصف السادس الابتدائي'
+        };
 
         const STORAGE_KEY = 'fatima_social_studies_platform_1448_v9';
         const AUTH_STORAGE_KEY = 'fatima_social_studies_admin_auth_v8';
@@ -454,6 +477,39 @@
         let isAdminLoggedIn = false;
         let currentGrade = 'grade4';
         let cloudSyncTimer = null;
+        let pollIntervalId = null;
+        let lastKnownUpdatedAt = null;
+        let hasLoadedCloudOnce = false;
+        let isSavingToCloud = false;
+
+        // حماية النصوص عند الإدخال في السمات أو القوالب
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // تحديث أيقونات Lucide بأمان دون تعريض الواجهة للانهيار
+        function safeRefreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {
+                console.warn('Icon refresh warning:', e);
+            }
+        }
+
+        // التحقق مما إذا كان المستخدم يكتب حالياً داخل حقل نصي لتفادي إعادة الرسم القسرية
+        function isUserTypingInInput() {
+            const active = document.activeElement;
+            if (!active) return false;
+            const tag = active.tagName;
+            return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+        }
 
         function getVisitorLikesMap() {
             try {
@@ -491,8 +547,14 @@
         function createDefaultTask(gradeKey) {
             return {
                 id: 'task_' + gradeKey + '_1',
-                title: gradeKey === 'grade4' ? 'المفهوم الجغرافي والخريطة' : gradeKey === 'grade5' ? 'التاريخ الوطني والدولة السعودية الأولى' : 'رؤية المملكة 2030 ومقومات التنمية',
-                day: 15, month: 'ربيع الأول', year: '1448هـ',
+                title: gradeKey === 'grade4'
+                    ? 'المفهوم الجغرافي والخريطة'
+                    : gradeKey === 'grade5'
+                        ? 'التاريخ الوطني والدولة السعودية الأولى'
+                        : 'رؤية المملكة 2030 ومقومات التنمية',
+                day: 15,
+                month: 'ربيع الأول',
+                year: '1448هـ',
                 teams: Array.from({ length: 6 }, (_, i) => createDefaultTeam(i))
             };
         }
@@ -515,128 +577,235 @@
             };
         }
 
-        function normalizeAppState(rawState) {
+        // تحليل قيمة state سواء وردت ككائن JSON أو سلسلة نصية JSON
+        function parseStatePayload(rawState) {
+            if (!rawState) return null;
+            if (typeof rawState === 'string') {
+                const trimmed = rawState.trim();
+                if (!trimmed) return null;
+                try {
+                    return JSON.parse(trimmed);
+                } catch (e) {
+                    console.warn('Failed to parse JSON string state:', e);
+                    return null;
+                }
+            }
+            if (typeof rawState === 'object') {
+                return rawState;
+            }
+            return null;
+        }
+
+        // تطبيع الحالة مع الحفاظ الكامل على البيانات الموجودة دون إفراغها
+        function normalizeAppState(rawInput) {
+            const parsed = parseStatePayload(rawInput);
             const def = getDefaultState();
-            if (!rawState || typeof rawState !== 'object') return def;
+            if (!parsed || typeof parsed !== 'object') return def;
+
             const merged = {
-                infoContent: { ...def.infoContent, ...(rawState.infoContent || {}) },
+                infoContent: {
+                    ...def.infoContent,
+                    ...(parsed.infoContent && typeof parsed.infoContent === 'object' ? parsed.infoContent : {})
+                },
                 grades: {}
             };
+
             ['grade4', 'grade5', 'grade6'].forEach(gKey => {
                 const defGrade = def.grades[gKey];
-                const srcGrade = (rawState.grades && rawState.grades[gKey]) ? rawState.grades[gKey] : null;
+                const srcGrade = (parsed.grades && typeof parsed.grades === 'object' && parsed.grades[gKey])
+                    ? parsed.grades[gKey]
+                    : null;
+
                 if (!srcGrade || !Array.isArray(srcGrade.tasks) || srcGrade.tasks.length === 0) {
                     merged.grades[gKey] = defGrade;
                 } else {
                     const cleanTasks = srcGrade.tasks.map((t, tIdx) => {
                         const baseTask = createDefaultTask(gKey);
-                        const srcTeams = Array.isArray(t.teams) ? t.teams : [];
+                        const taskObj = (t && typeof t === 'object') ? t : {};
+                        const srcTeams = Array.isArray(taskObj.teams) ? taskObj.teams : [];
+
                         const cleanTeams = Array.from({ length: 6 }, (_, i) => {
                             const defTeam = createDefaultTeam(i);
-                            const st = srcTeams[i] || {};
+                            const st = (srcTeams[i] && typeof srcTeams[i] === 'object') ? srcTeams[i] : {};
+                            const stScores = (st.scores && typeof st.scores === 'object') ? st.scores : {};
                             return {
                                 id: st.id || defTeam.id,
                                 name: st.name || defTeam.name,
-                                members: { ...defTeam.members, ...(st.members || {}) },
-                                scores: { ...defTeam.scores, ...(st.scores || {}) },
-                                taskImage: st.taskImage || '',
+                                members: {
+                                    ...defTeam.members,
+                                    ...(st.members && typeof st.members === 'object' ? st.members : {})
+                                },
+                                scores: {
+                                    quality: Number(stScores.quality) || 0,
+                                    respect: Number(stScores.respect) || 0,
+                                    accuracy: Number(stScores.accuracy) || 0,
+                                    cooperation: Number(stScores.cooperation) || 0
+                                },
+                                taskImage: typeof st.taskImage === 'string' ? st.taskImage : '',
                                 likesCount: Number(st.likesCount) || 0
                             };
                         });
+
                         return {
-                            id: t.id || `${baseTask.id}_${tIdx + 1}`,
-                            title: t.title || baseTask.title,
-                            day: Number(t.day) || baseTask.day,
-                            month: t.month || baseTask.month,
-                            year: '1448هـ',
+                            id: taskObj.id || `${baseTask.id}_${tIdx + 1}`,
+                            title: taskObj.title || baseTask.title,
+                            day: Number(taskObj.day) || baseTask.day,
+                            month: taskObj.month || baseTask.month,
+                            year: taskObj.year || '1448هـ',
                             teams: cleanTeams
                         };
                     });
+
                     const validActive = cleanTasks.some(t => t.id === srcGrade.activeTaskId)
                         ? srcGrade.activeTaskId
                         : cleanTasks[0].id;
+
                     merged.grades[gKey] = {
                         activeTaskId: validActive,
                         tasks: cleanTasks
                     };
                 }
             });
+
             return merged;
         }
-
-        let appState = loadLocalAppState();
 
         function loadLocalAppState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                return raw ? normalizeAppState(JSON.parse(raw)) : getDefaultState();
+                return raw ? normalizeAppState(raw) : getDefaultState();
             } catch (e) {
                 return getDefaultState();
             }
         }
+
+        let appState = loadLocalAppState();
 
         function updateCloudBadge(status, text) {
             const badge = document.getElementById('cloud-status-badge');
             if (!badge) return;
             if (status === 'synced') {
                 badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-900/90 text-emerald-200 border border-emerald-400/50';
-                badge.innerHTML = `<i data-lucide="cloud-check" class="w-3.5 h-3.5 text-emerald-400"></i> ${text}`;
+                badge.innerHTML = `<i data-lucide="cloud-check" class="w-3.5 h-3.5 text-emerald-400"></i> ${escapeHTML(text)}`;
             } else if (status === 'saving') {
                 badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-200 border border-gold-400/50';
-                badge.innerHTML = `<i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-gold-400 animate-spin"></i> ${text}`;
+                badge.innerHTML = `<i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-gold-400 animate-spin"></i> ${escapeHTML(text)}`;
             } else {
                 badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-red-950/80 text-red-200 border border-red-400/40';
-                badge.innerHTML = `<i data-lucide="cloud-off" class="w-3.5 h-3.5 text-red-400"></i> ${text}`;
+                badge.innerHTML = `<i data-lucide="cloud-off" class="w-3.5 h-3.5 text-red-400"></i> ${escapeHTML(text)}`;
             }
-            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+            safeRefreshIcons();
         }
 
-        async function loadFromCloud() {
+        // جلب البيانات من السحابة مع تتبع updated_at ومنع استبدال البيانات الحقيقية بقيمة فارغة
+        async function loadFromCloud(options = {}) {
+            const silent = Boolean(options.silent);
+            if (!supabaseClient) {
+                updateCloudBadge('error', 'وضع محلي (تعذر تهيئة السحابة)');
+                return;
+            }
+            if (isSavingToCloud) return;
+
             try {
-                updateCloudBadge('saving', 'جاري جلب البيانات السحابية...');
+                if (!silent) {
+                    updateCloudBadge('saving', 'جاري جلب البيانات السحابية...');
+                }
+
                 const { data, error } = await supabaseClient
                     .from(PLATFORM_TABLE_NAME)
-                    .select('state')
+                    .select('id, state, updated_at')
                     .eq('id', PLATFORM_RECORD_ID)
                     .maybeSingle();
 
                 if (error) throw error;
 
-                if (data && data.state) {
-                    appState = normalizeAppState(data.state);
-                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
-                    renderAll();
-                    updateCloudBadge('synced', 'متصل ومُحدّث سحابياً');
+                if (data && data.state !== undefined && data.state !== null) {
+                    const remoteUpdatedAt = data.updated_at || null;
+                    const parsedRemote = parseStatePayload(data.state);
+
+                    if (parsedRemote) {
+                        const isNewerOrFirstLoad = !hasLoadedCloudOnce ||
+                            (remoteUpdatedAt && remoteUpdatedAt !== lastKnownUpdatedAt);
+
+                        if (isNewerOrFirstLoad) {
+                            lastKnownUpdatedAt = remoteUpdatedAt;
+                            hasLoadedCloudOnce = true;
+                            appState = normalizeAppState(parsedRemote);
+                            try {
+                                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                            } catch (e) {}
+
+                            if (!isUserTypingInInput()) {
+                                renderAll();
+                            }
+                        }
+                        updateCloudBadge('synced', 'متصل ومُحدّث سحابياً');
+                    } else if (!hasLoadedCloudOnce) {
+                        // في حال كان الحقل تالفاً ولا يمكن تحليله، نكتفي بالحالة المحلية ولا نمسح شيئاً
+                        hasLoadedCloudOnce = true;
+                        updateCloudBadge('error', 'تم الإبقاء على النسخة المحلية الآمنة');
+                    }
                 } else {
-                    await pushToCloud(false);
+                    // السجل غير موجود في الجدول بعد: ننشئه فقط إذا لم نحمّل بيانات مسبقة
+                    if (!hasLoadedCloudOnce) {
+                        await pushToCloud(false);
+                        hasLoadedCloudOnce = true;
+                    }
                 }
             } catch (err) {
                 console.error('Supabase load error:', err);
-                updateCloudBadge('error', 'وضع محلي (تعذر الاتصال بالسحابة)');
+                if (!silent) {
+                    updateCloudBadge('error', 'وضع محلي (تعذر الاتصال بالسحابة)');
+                }
             }
         }
 
+        // حفظ الحالة في السحابة مع تحديث lastKnownUpdatedAt
         async function pushToCloud(showAlert = false) {
+            if (!supabaseClient) {
+                if (showAlert) showToast('⚠️ تعذر الاتصال بخدمة الحفظ السحابي حالياً.');
+                return false;
+            }
+
+            isSavingToCloud = true;
             try {
                 updateCloudBadge('saving', 'جاري الحفظ في السحابة...');
-                const { error } = await supabaseClient
+                const nowIso = new Date().toISOString();
+                const safeState = normalizeAppState(appState);
+
+                const { data, error } = await supabaseClient
                     .from(PLATFORM_TABLE_NAME)
                     .upsert({
                         id: PLATFORM_RECORD_ID,
-                        state: appState,
-                        updated_at: new Date().toISOString()
-                    }, { onConflict: 'id' });
+                        state: safeState,
+                        updated_at: nowIso
+                    }, { onConflict: 'id' })
+                    .select('updated_at')
+                    .maybeSingle();
 
                 if (error) throw error;
 
+                lastKnownUpdatedAt = (data && data.updated_at) ? data.updated_at : nowIso;
+                hasLoadedCloudOnce = true;
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(safeState));
+                } catch (e) {}
+
                 updateCloudBadge('synced', 'محفوظ في السحابة ✓');
-                if (showAlert) showToast('تم الحفظ والمزامنة في السحابة! ستظهر التعديلات لولي الأمر فوراً.');
+                if (showAlert) {
+                    showToast('تم الحفظ والمزامنة في السحابة! ستظهر التعديلات لولي الأمر فوراً.');
+                }
                 return true;
             } catch (err) {
                 console.error('Supabase save error:', err);
+                const errMsg = err && err.message ? err.message : 'تحققي من سياسات الجدول أو الاتصال بالإنترنت';
                 updateCloudBadge('error', 'تعذر المزامنة السحابية');
-                if (showAlert) showToast('⚠️ تعذر الحفظ في السحابة: ' + (err && err.message ? err.message : 'تحققي من سياسات الجدول أو الإنترنت'));
+                if (showAlert) {
+                    showToast('⚠️ تعذر الحفظ في السحابة: ' + errMsg);
+                }
                 return false;
+            } finally {
+                isSavingToCloud = false;
             }
         }
 
@@ -652,7 +821,7 @@
                 updateCloudBadge('saving', 'جاري المزامنة...');
                 cloudSyncTimer = setTimeout(() => {
                     pushToCloud(showAlert);
-                }, 600);
+                }, 450);
             }
             return true;
         }
@@ -661,24 +830,51 @@
             saveAppState(true, true);
         }
 
+        // تفعيل المزامنة الدورية (كل 6 ثوانٍ) وعند عودة التبويب للواجهة
+        function startAutoSync() {
+            if (pollIntervalId) clearInterval(pollIntervalId);
+            pollIntervalId = setInterval(() => {
+                if (document.visibilityState === 'visible' && !isSavingToCloud && !isUserTypingInInput()) {
+                    loadFromCloud({ silent: true });
+                }
+            }, 6000);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    loadFromCloud({ silent: true });
+                }
+            });
+        }
+
         function getActiveTask() {
-            const gradeData = appState.grades[currentGrade];
+            const gradeData = appState.grades[currentGrade] || getDefaultState().grades[currentGrade];
+            if (!Array.isArray(gradeData.tasks) || gradeData.tasks.length === 0) {
+                const fallbackTask = createDefaultTask(currentGrade);
+                gradeData.tasks = [fallbackTask];
+                gradeData.activeTaskId = fallbackTask.id;
+            }
             return gradeData.tasks.find(t => t.id === gradeData.activeTaskId) || gradeData.tasks[0];
         }
 
         function getTeamTotalScore(team) {
-            const s = team.scores || {};
-            return (Number(s.quality) || 0) + (Number(s.respect) || 0) + (Number(s.accuracy) || 0) + (Number(s.cooperation) || 0);
+            const s = (team && team.scores) ? team.scores : {};
+            return (Number(s.quality) || 0)
+                + (Number(s.respect) || 0)
+                + (Number(s.accuracy) || 0)
+                + (Number(s.cooperation) || 0);
         }
 
         function showToast(message) {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
             toast.className = 'bg-royal-950 text-gold-300 border-2 border-gold-500 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-bold';
-            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i><span>${message}</span>`;
+            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i><span>${escapeHTML(message)}</span>`;
             container.appendChild(toast);
-            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
-            setTimeout(() => toast.remove(), 3500);
+            safeRefreshIcons();
+            setTimeout(() => {
+                try { toast.remove(); } catch (e) {}
+            }, 3500);
         }
 
         async function hashString(str) {
@@ -706,37 +902,52 @@
 
         async function handleAccountSetup(e) {
             e.preventDefault();
-            const authRecord = {
-                username: document.getElementById('setup-username').value.trim(),
-                passwordHash: await hashString(document.getElementById('setup-password').value),
-                securityQuestion: document.getElementById('setup-security-q').value.trim(),
-                securityAnswerHash: await hashString(document.getElementById('setup-security-a').value.trim().toLowerCase())
-            };
-            localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authRecord));
-            isAdminLoggedIn = true;
-            closeModal('auth-modal');
-            updateAuthUI();
-            renderAll();
-            showToast('تم تفعيل وضع التحكم والإدارة بنجاح!');
-        }
-
-        async function handleLogin(e) {
-            e.preventDefault();
-            const authData = getStoredAuth();
-            const passHash = await hashString(document.getElementById('login-password').value);
-            if (document.getElementById('login-username').value.trim() === authData.username && passHash === authData.passwordHash) {
+            try {
+                const authRecord = {
+                    username: document.getElementById('setup-username').value.trim(),
+                    passwordHash: await hashString(document.getElementById('setup-password').value),
+                    securityQuestion: document.getElementById('setup-security-q').value.trim(),
+                    securityAnswerHash: await hashString(document.getElementById('setup-security-a').value.trim().toLowerCase())
+                };
+                localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authRecord));
                 isAdminLoggedIn = true;
                 closeModal('auth-modal');
                 updateAuthUI();
                 renderAll();
-                showToast('أهلاً بكِ أستاذة فاطمة!');
-            } else {
-                showToast('خطأ في اسم المستخدم أو كلمة المرور');
+                showToast('تم تفعيل وضع التحكم والإدارة بنجاح!');
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر حفظ بيانات الدخول.');
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            try {
+                const authData = getStoredAuth();
+                if (!authData) {
+                    openAuthModal();
+                    return;
+                }
+                const passHash = await hashString(document.getElementById('login-password').value);
+                if (document.getElementById('login-username').value.trim() === authData.username && passHash === authData.passwordHash) {
+                    isAdminLoggedIn = true;
+                    closeModal('auth-modal');
+                    updateAuthUI();
+                    renderAll();
+                    showToast('أهلاً بكِ أستاذة فاطمة!');
+                } else {
+                    showToast('خطأ في اسم المستخدم أو كلمة المرور');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء تسجيل الدخول.');
             }
         }
 
         function showRecoveryView() {
             const authData = getStoredAuth();
+            if (!authData) return;
             document.getElementById('login-form').classList.add('hidden');
             document.getElementById('recovery-form').classList.remove('hidden');
             document.getElementById('recovery-question-display').textContent = authData.securityQuestion;
@@ -744,18 +955,24 @@
 
         async function handlePasswordRecovery(e) {
             e.preventDefault();
-            const authData = getStoredAuth();
-            const ansHash = await hashString(document.getElementById('recovery-answer-input').value.trim().toLowerCase());
-            if (ansHash === authData.securityAnswerHash) {
-                authData.passwordHash = await hashString(document.getElementById('recovery-new-password').value);
-                localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authData));
-                isAdminLoggedIn = true;
-                closeModal('auth-modal');
-                updateAuthUI();
-                renderAll();
-                showToast('تم تحديث كلمة المرور والدخول بنجاح!');
-            } else {
-                showToast('إجابة سؤال الأمان غير صحيحة');
+            try {
+                const authData = getStoredAuth();
+                if (!authData) return;
+                const ansHash = await hashString(document.getElementById('recovery-answer-input').value.trim().toLowerCase());
+                if (ansHash === authData.securityAnswerHash) {
+                    authData.passwordHash = await hashString(document.getElementById('recovery-new-password').value);
+                    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authData));
+                    isAdminLoggedIn = true;
+                    closeModal('auth-modal');
+                    updateAuthUI();
+                    renderAll();
+                    showToast('تم تحديث كلمة المرور والدخول بنجاح!');
+                } else {
+                    showToast('إجابة سؤال الأمان غير صحيحة');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر استعادة كلمة المرور.');
             }
         }
 
@@ -772,32 +989,47 @@
             const modeBadge = document.getElementById('mode-badge');
             document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdminLoggedIn));
             if (isAdminLoggedIn) {
-                authArea.innerHTML = `<button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">خروج من الإدارة</button>`;
+                authArea.innerHTML = `<button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition shadow">خروج من الإدارة</button>`;
                 modeBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-gold-500 text-royal-950';
                 modeBadge.innerHTML = `<i data-lucide="crown" class="w-3.5 h-3.5"></i> وضع المعلمة المالكة (مُفعّل)`;
             } else {
-                authArea.innerHTML = `<button onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 text-xs font-extrabold shadow">تسجيل الدخول</button>`;
-                modeBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-200';
+                authArea.innerHTML = `<button type="button" onclick="openAuthModal()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 text-xs sm:text-sm font-extrabold transition shadow-lg"><i data-lucide="lock" class="w-4 h-4"></i><span>تسجيل الدخول</span></button>`;
+                modeBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-200 border border-emerald-500/40';
                 modeBadge.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5"></i> وضع المشاهدة والاستعراض`;
             }
-            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+            safeRefreshIcons();
         }
 
         function sharePlatformLink() {
-            navigator.clipboard.writeText(window.location.href);
+            const url = window.location.href;
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(url).catch(() => {});
+                }
+            } catch (e) {}
             showToast('تم نسخ رابط المنصة لمشاركته مع أولياء الأمور!');
         }
 
         function openInfoModal(type) {
-            const titles = { vision: 'الرؤية', mission: 'الرسالة', governance: 'حوكمة البيانات' };
-            document.getElementById('info-modal-icon').innerHTML = `<i data-lucide="${type === 'governance' ? 'shield-check' : 'eye'}" class="w-6 h-6"></i>`;
-            document.getElementById('info-modal-title').textContent = titles[type];
-            document.getElementById('info-modal-body').textContent = appState.infoContent[type];
+            const titles = {
+                vision: 'الرؤية',
+                mission: 'الرسالة',
+                governance: 'حوكمة البيانات'
+            };
+            const icons = {
+                vision: 'eye',
+                mission: 'compass',
+                governance: 'shield-check'
+            };
+            document.getElementById('info-modal-icon').innerHTML = `<i data-lucide="${icons[type] || 'eye'}" class="w-6 h-6"></i>`;
+            document.getElementById('info-modal-title').textContent = titles[type] || 'معلومات المنصة';
+            document.getElementById('info-modal-body').textContent = appState.infoContent[type] || '';
             openModal('info-modal');
-            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+            safeRefreshIcons();
         }
 
         function switchGrade(gradeKey) {
+            if (!GRADE_NAMES[gradeKey]) return;
             currentGrade = gradeKey;
             renderAll();
         }
@@ -805,9 +1037,10 @@
         function renderAll() {
             ['grade4', 'grade5', 'grade6'].forEach(g => {
                 const btn = document.getElementById('tab-' + g);
-                btn.className = g === currentGrade 
-                    ? 'grade-tab flex items-center gap-2 px-4 py-3 rounded-xl font-extrabold text-sm bg-royal-900 text-gold-300 border-2 border-gold-500 shadow'
-                    : 'grade-tab flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-sm bg-ivory-100 hover:bg-gold-100 text-royal-900 border border-gold-400/30';
+                if (!btn) return;
+                btn.className = g === currentGrade
+                    ? 'grade-tab flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-extrabold text-sm bg-royal-900 text-gold-300 border-2 border-gold-500 shadow'
+                    : 'grade-tab flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-bold text-sm bg-ivory-100 hover:bg-gold-100 text-royal-900 border border-gold-400/30';
             });
 
             const task = getActiveTask();
@@ -822,84 +1055,112 @@
         }
 
         function renderValuesBar() {
-            document.getElementById('values-badges-list').innerHTML = POSITIVE_VALUES.map(v => `
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-royal-900 text-gold-200 text-xs font-bold">
-                    <i data-lucide="${v.icon}" class="w-4 h-4 text-gold-400"></i><span>${v.name}</span>
+            const container = document.getElementById('values-badges-list');
+            if (!container) return;
+            container.innerHTML = POSITIVE_VALUES.map(v => `
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-royal-900 text-gold-200 text-xs font-bold border border-gold-400/30 shadow-sm">
+                    <i data-lucide="${v.icon}" class="w-4 h-4 text-gold-400"></i>
+                    <span>${escapeHTML(v.name)}</span>
                 </div>
             `).join('');
         }
 
         function renderPodium() {
+            const container = document.getElementById('podium-container');
+            if (!container) return;
             const task = getActiveTask();
-            const ranked = [...task.teams].map(t => ({ ...t, total: getTeamTotalScore(t) })).sort((a, b) => b.total - a.total);
-            const labels = ['المركز الأول', 'المركز الثاني', 'المركز الثالث', 'المركز الرابع', 'المركز الخامس'];
-            
-            document.getElementById('podium-container').innerHTML = ranked.slice(0, 5).map((team, idx) => {
+            const ranked = [...task.teams]
+                .map(t => ({ ...t, total: getTeamTotalScore(t) }))
+                .sort((a, b) => b.total - a.total);
+
+            const labels = ['المركز الأول', 'المركز الثاني', 'المركز الثالث', 'المركز الرابع', 'المركز الخامس', 'المركز السادس'];
+
+            container.innerHTML = ranked.map((team, idx) => {
                 if (idx === 0) {
                     return `
-                        <div class="md:col-span-1 rounded-2xl p-5 bg-gradient-to-b from-gold-400 to-gold-600 text-royal-950 gold-border-glow transform md:-translate-y-2 text-center space-y-2">
+                        <div class="rounded-2xl p-5 bg-gradient-to-b from-gold-400 to-gold-600 text-royal-950 gold-border-glow transform lg:-translate-y-2 text-center space-y-2">
                             <div class="crown-anim w-12 h-12 rounded-full bg-royal-950 text-gold-400 flex items-center justify-center mx-auto shadow"><i data-lucide="crown" class="w-7 h-7"></i></div>
                             <span class="px-3 py-0.5 rounded-full bg-royal-950 text-gold-300 text-xs font-black">${labels[0]}</span>
-                            <h3 class="text-xl font-black">${team.name}</h3>
-                            <div class="text-3xl font-black">${team.total} <span class="text-xs">نقطة</span></div>
+                            <h3 class="text-lg font-black">${escapeHTML(team.name)}</h3>
+                            <div class="text-2xl font-black">${team.total} <span class="text-xs">نقطة</span></div>
                         </div>
                     `;
                 }
                 return `
                     <div class="rounded-2xl p-4 bg-white/15 border border-gold-400/35 text-center space-y-1">
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-royal-800 text-gold-200">${labels[idx]}</span>
-                        <h4 class="text-base font-extrabold text-white">${team.name}</h4>
-                        <div class="text-xl font-black text-gold-300">${team.total} درجة</div>
+                        <h4 class="text-sm font-extrabold text-white">${escapeHTML(team.name)}</h4>
+                        <div class="text-lg font-black text-gold-300">${team.total} درجة</div>
                     </div>
                 `;
             }).join('');
-            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+            safeRefreshIcons();
         }
 
         function renderTeams() {
+            const grid = document.getElementById('teams-grid');
+            if (!grid) return;
             const task = getActiveTask();
-            document.getElementById('teams-grid').innerHTML = task.teams.map(team => {
+
+            grid.innerHTML = task.teams.map(team => {
                 const total = getTeamTotalScore(team);
-                const likes = team.likesCount || 0;
+                const likes = Number(team.likesCount) || 0;
                 const taskImg = team.taskImage || '';
                 const alreadyLiked = hasVisitorLikedTeam(task.id, team.id);
+                const safeTeamId = escapeHTML(team.id);
 
                 const rolesHTML = TEAM_ROLES.map(role => {
-                    const name = team.members[role.key] || '';
+                    const name = (team.members && team.members[role.key]) ? team.members[role.key] : '';
                     if (isAdminLoggedIn) {
                         return `
                             <div class="flex items-center gap-2 bg-ivory-50 p-2 rounded-xl border border-gold-300/60">
-                                <span class="w-18 shrink-0 text-xs font-extrabold text-royal-900">${role.label}:</span>
-                                <input type="text" value="${name}" oninput="updateMember('${team.id}', '${role.key}', this.value)" placeholder="اسم الطالبة..." class="w-full bg-white px-2 py-1 rounded border text-xs font-bold outline-none">
-                                ${name ? `<button onclick="clearMember('${team.id}', '${role.key}')" class="text-red-600"><i data-lucide="user-x" class="w-3.5 h-3.5"></i></button>` : ''}
+                                <span class="w-16 shrink-0 text-xs font-extrabold text-royal-900 flex items-center gap-1">
+                                    <i data-lucide="${role.icon}" class="w-3.5 h-3.5 text-gold-600"></i>
+                                    <span>${escapeHTML(role.label)}:</span>
+                                </span>
+                                <input type="text" value="${escapeHTML(name)}" oninput="updateMember('${safeTeamId}', '${role.key}', this.value)" placeholder="اسم الطالبة..." class="w-full bg-white px-2 py-1 rounded border border-royal-200 text-xs font-bold outline-none focus:border-gold-500">
+                                ${name ? `<button type="button" onclick="clearMember('${safeTeamId}', '${role.key}')" title="مسح الاسم" class="text-red-600 hover:text-red-800"><i data-lucide="user-x" class="w-3.5 h-3.5"></i></button>` : ''}
                             </div>
                         `;
                     }
-                    return `<div class="flex justify-between bg-ivory-50 px-3 py-1.5 rounded-xl text-xs font-bold text-royal-900"><span>${role.label}</span><span>${name || '—'}</span></div>`;
+                    return `
+                        <div class="flex justify-between items-center bg-ivory-50 px-3 py-1.5 rounded-xl text-xs font-bold text-royal-900 border border-gold-200/60">
+                            <span class="flex items-center gap-1.5 text-royal-700"><i data-lucide="${role.icon}" class="w-3.5 h-3.5 text-gold-600"></i>${escapeHTML(role.label)}</span>
+                            <span>${name ? escapeHTML(name) : '—'}</span>
+                        </div>
+                    `;
                 }).join('');
 
                 const criteriaHTML = SCORE_CRITERIA.map(c => {
                     const val = Number(team.scores[c.key]) || 0;
                     if (isAdminLoggedIn) {
                         return `
-                            <div class="bg-royal-900/5 p-2 rounded-xl border text-center">
-                                <span class="text-[11px] font-bold text-royal-900 block mb-1">${c.label}</span>
+                            <div class="bg-royal-900/5 p-2 rounded-xl border border-gold-300/40 text-center">
+                                <span class="text-[11px] font-bold text-royal-900 block mb-1">${escapeHTML(c.label)}</span>
                                 <div class="flex justify-center items-center gap-1">
-                                    <button onclick="adjustScore('${team.id}', '${c.key}', -1)" class="w-6 h-6 bg-white rounded border font-bold">-</button>
-                                    <input type="number" value="${val}" oninput="setScore('${team.id}', '${c.key}', this.value)" class="w-10 text-center rounded bg-white border font-black text-xs">
-                                    <button onclick="adjustScore('${team.id}', '${c.key}', 1)" class="w-6 h-6 bg-royal-900 text-gold-300 rounded font-bold">+</button>
+                                    <button type="button" onclick="adjustScore('${safeTeamId}', '${c.key}', -1)" class="w-6 h-6 bg-white hover:bg-ivory-200 rounded border font-bold">-</button>
+                                    <input type="number" value="${val}" min="0" oninput="setScore('${safeTeamId}', '${c.key}', this.value)" class="w-11 text-center rounded bg-white border font-black text-xs">
+                                    <button type="button" onclick="adjustScore('${safeTeamId}', '${c.key}', 1)" class="w-6 h-6 bg-royal-900 hover:bg-royal-800 text-gold-300 rounded font-bold">+</button>
                                 </div>
                             </div>
                         `;
                     }
-                    return `<div class="bg-royal-900/5 p-2 rounded-xl border text-center"><span class="text-[11px] font-bold text-royal-700 block">${c.label}</span><span class="text-base font-black">${val}</span></div>`;
+                    return `
+                        <div class="bg-royal-900/5 p-2 rounded-xl border border-gold-300/40 text-center">
+                            <span class="text-[11px] font-bold text-royal-700 block">${escapeHTML(c.label)}</span>
+                            <span class="text-base font-black text-royal-950">${val}</span>
+                        </div>
+                    `;
                 }).join('');
 
                 return `
                     <article class="royal-card rounded-3xl overflow-hidden flex flex-col justify-between">
                         <div class="geo-pattern-bg p-4 text-white border-b-2 border-gold-500 flex justify-between items-center">
-                            <h3 class="text-lg font-black text-gold-200">${team.name}</h3>
-                            <div class="bg-royal-950 px-3 py-1 rounded-xl text-center"><span class="text-lg font-black text-gold-400">${total}</span><span class="text-[10px] block">المجموع</span></div>
+                            <h3 class="text-lg font-black text-gold-200">${escapeHTML(team.name)}</h3>
+                            <div class="bg-royal-950 px-3 py-1 rounded-xl text-center border border-gold-500/30">
+                                <span class="text-lg font-black text-gold-400">${total}</span>
+                                <span class="text-[10px] block text-ivory-200/80">المجموع</span>
+                            </div>
                         </div>
                         <div class="p-4 space-y-3 flex-grow">
                             <div class="space-y-1.5">${rolesHTML}</div>
@@ -908,24 +1169,24 @@
                             <div class="pt-2 border-t border-gold-300/40 space-y-2">
                                 <div class="flex items-center justify-between">
                                     <span class="text-xs font-extrabold text-royal-900 flex items-center gap-1"><i data-lucide="image" class="w-3.5 h-3.5 text-gold-600"></i> إنجاز المهمة:</span>
-                                    <button onclick="likeTeam('${team.id}')" aria-pressed="${alreadyLiked}" class="flex items-center gap-1 px-3 py-1 rounded-full ${alreadyLiked ? 'bg-red-50 text-red-700 border-red-300' : 'bg-gold-100 hover:bg-gold-200 text-royal-950 border-gold-400'} text-xs font-black border transition shadow-sm">
+                                    <button type="button" onclick="likeTeam('${safeTeamId}')" aria-pressed="${alreadyLiked}" class="flex items-center gap-1 px-3 py-1 rounded-full ${alreadyLiked ? 'bg-red-50 text-red-700 border-red-300' : 'bg-gold-100 hover:bg-gold-200 text-royal-950 border-gold-400'} text-xs font-black border transition shadow-sm">
                                         <i data-lucide="heart" class="w-3.5 h-3.5 text-red-600 ${alreadyLiked ? 'fill-red-600' : 'fill-red-500'}"></i>
-                                        <span>${alreadyLiked ? 'تم الإعجاب' : 'إعجاب'} (<span id="likes-${team.id}">${likes}</span>)</span>
+                                        <span>${alreadyLiked ? 'تم الإعجاب' : 'إعجاب'} (<span id="likes-${safeTeamId}">${likes}</span>)</span>
                                     </button>
                                 </div>
 
                                 ${taskImg ? `
                                     <div class="relative group rounded-xl overflow-hidden border border-gold-400 bg-ivory-100">
-                                        <img src="${taskImg}" onclick="openImageModal('${taskImg}')" class="w-full h-36 object-cover cursor-pointer hover:scale-105 transition duration-300" alt="صورة إنجاز ${team.name}">
-                                        ${isAdminLoggedIn ? `<button type="button" onclick="removeTeamImage('${team.id}')" title="حذف الصورة" class="absolute top-2 left-2 bg-red-600 text-white p-1.5 rounded-lg text-xs shadow"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                                        <img src="${escapeHTML(taskImg)}" onclick="openImageModal(this.src)" onerror="this.style.display='none'" class="w-full h-36 object-cover cursor-pointer hover:scale-105 transition duration-300" alt="صورة إنجاز ${escapeHTML(team.name)}">
+                                        ${isAdminLoggedIn ? `<button type="button" onclick="removeTeamImage('${safeTeamId}')" title="حذف الصورة" class="absolute top-2 left-2 bg-red-600 hover:bg-red-500 text-white p-1.5 rounded-lg text-xs shadow"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
                                     </div>
                                 ` : ''}
 
                                 ${isAdminLoggedIn ? `
-                                    <label id="upload-label-${team.id}" class="w-full py-2.5 px-3 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 text-xs font-extrabold cursor-pointer flex items-center justify-center gap-2 transition shadow-sm">
+                                    <label id="upload-label-${safeTeamId}" class="w-full py-2.5 px-3 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-300 text-xs font-extrabold cursor-pointer flex items-center justify-center gap-2 transition shadow-sm">
                                         <i data-lucide="camera" class="w-4 h-4 text-gold-400"></i>
                                         <span>${taskImg ? 'تغيير صورة الإنجاز فوراً' : 'رفع صورة الإنجاز فوراً'}</span>
-                                        <input type="file" accept="image/*" onchange="compressAndUploadImage(event, '${team.id}')" class="hidden">
+                                        <input type="file" accept="image/*" onchange="compressAndUploadImage(event, '${safeTeamId}')" class="hidden">
                                     </label>
                                 ` : (!taskImg ? `<div class="text-center py-2 text-[11px] text-royal-700/75 bg-ivory-50 rounded-xl border border-dashed border-gold-300">بانتظار إضافة صورة الإنجاز</div>` : '')}
                             </div>
@@ -933,18 +1194,20 @@
                     </article>
                 `;
             }).join('');
-            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+            safeRefreshIcons();
         }
 
+        // ضغط الصورة ورفعها إلى Supabase Storage ثم حفظ الرابط في الحالة
         async function compressAndUploadImage(e, teamId) {
             if (!isAdminLoggedIn) return;
-            const file = e.target.files[0];
+            const file = e.target.files && e.target.files[0];
             if (!file) return;
 
             const uploadLabel = document.getElementById(`upload-label-${teamId}`);
             if (uploadLabel) {
                 uploadLabel.classList.add('opacity-70', 'pointer-events-none');
-                uploadLabel.querySelector('span').textContent = 'جاري رفع الصورة للسحابة...';
+                const spanEl = uploadLabel.querySelector('span');
+                if (spanEl) spanEl.textContent = 'جاري رفع الصورة للسحابة...';
             }
 
             const reader = new FileReader();
@@ -952,6 +1215,7 @@
                 const img = new Image();
                 img.onload = async function() {
                     try {
+                        if (!supabaseClient) throw new Error('خدمة التخزين غير متاحة');
                         const canvas = document.createElement('canvas');
                         const MAX_WIDTH = 900;
                         const MAX_HEIGHT = 900;
@@ -964,10 +1228,10 @@
                             if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
                         }
 
-                        canvas.width = width;
-                        canvas.height = height;
+                        canvas.width = Math.max(1, Math.round(width));
+                        canvas.height = Math.max(1, Math.round(height));
                         const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
                         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.78));
                         if (!blob) throw new Error('تعذر ضغط الصورة');
@@ -992,8 +1256,10 @@
                         if (!publicUrl) throw new Error('تعذر الحصول على رابط الصورة');
 
                         const team = task.teams.find(t => t.id === teamId);
-                        team.taskImage = publicUrl;
-                        saveAppState(true, true);
+                        if (team) {
+                            team.taskImage = publicUrl;
+                            saveAppState(true, true);
+                        }
                         renderTeams();
                     } catch (err) {
                         console.error('Storage upload error:', err);
@@ -1001,19 +1267,32 @@
                         renderTeams();
                     }
                 };
+                img.onerror = function() {
+                    showToast('⚠️ تعذر قراءة ملف الصورة المحدد.');
+                    renderTeams();
+                };
                 img.src = evt.target.result;
             };
+            reader.onerror = function() {
+                showToast('⚠️ تعذر فتح الملف المختار.');
+                renderTeams();
+            };
             reader.readAsDataURL(file);
+            e.target.value = '';
         }
 
+        // حذف فوري للصورة وحفظ مباشر في السحابة
         function removeTeamImage(teamId) {
             if (!isAdminLoggedIn) return;
-            getActiveTask().teams.find(t => t.id === teamId).taskImage = '';
+            const team = getActiveTask().teams.find(t => t.id === teamId);
+            if (!team) return;
+            team.taskImage = '';
             saveAppState(false, true);
             renderTeams();
             showToast('تم حذف الصورة وحفظ التغيير سحابياً');
         }
 
+        // إعجاب فوري وحفظ مباشر في السحابة
         function likeTeam(teamId) {
             const task = getActiveTask();
             const team = task.teams.find(t => t.id === teamId);
@@ -1024,11 +1303,15 @@
                 return;
             }
 
-            team.likesCount = (team.likesCount || 0) + 1;
+            team.likesCount = (Number(team.likesCount) || 0) + 1;
             markVisitorLikedTeam(task.id, team.id);
-            saveAppState(false, false);
+            saveAppState(false, true);
             renderTeams();
-            confetti({ particleCount: 25, spread: 50, origin: { y: 0.7 } });
+            try {
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 25, spread: 50, origin: { y: 0.7 } });
+                }
+            } catch (e) {}
             showToast(`شكراً لمشاركتك الإعجاب بـ ${team.name}! ❤️`);
         }
 
@@ -1039,30 +1322,44 @@
 
         function updateMember(teamId, roleKey, val) {
             if (!isAdminLoggedIn) return;
-            getActiveTask().teams.find(t => t.id === teamId).members[roleKey] = val.trim();
+            const team = getActiveTask().teams.find(t => t.id === teamId);
+            if (!team || !team.members) return;
+            team.members[roleKey] = val;
             saveAppState(false, false);
         }
 
         function clearMember(teamId, roleKey) {
             if (!isAdminLoggedIn) return;
-            getActiveTask().teams.find(t => t.id === teamId).members[roleKey] = '';
+            const team = getActiveTask().teams.find(t => t.id === teamId);
+            if (!team || !team.members) return;
+            team.members[roleKey] = '';
             saveAppState(false, true);
             renderTeams();
         }
 
+        // تعديل فوري للدرجات مع حفظ مباشر في السحابة
         function adjustScore(teamId, criterionKey, delta) {
             if (!isAdminLoggedIn) return;
             const team = getActiveTask().teams.find(t => t.id === teamId);
+            if (!team || !team.scores) return;
             team.scores[criterionKey] = Math.max(0, (Number(team.scores[criterionKey]) || 0) + delta);
-            saveAppState(false, false);
+            saveAppState(false, true);
             renderPodium();
             renderTeams();
-            if (delta > 0) confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
+            if (delta > 0) {
+                try {
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
+                    }
+                } catch (e) {}
+            }
         }
 
         function setScore(teamId, criterionKey, val) {
             if (!isAdminLoggedIn) return;
-            getActiveTask().teams.find(t => t.id === teamId).scores[criterionKey] = Math.max(0, Number(val) || 0);
+            const team = getActiveTask().teams.find(t => t.id === teamId);
+            if (!team || !team.scores) return;
+            team.scores[criterionKey] = Math.max(0, Number(val) || 0);
             saveAppState(false, false);
             renderPodium();
         }
@@ -1088,9 +1385,13 @@
         }
 
         function populateHijriSelectors(day = 15, month = 'ربيع الأول') {
-            document.getElementById('hijri-day-select').innerHTML = Array.from({length:30}, (_,i)=>`<option value="${i+1}" ${i+1===day?'selected':''}>${i+1}</option>`).join('');
-            document.getElementById('hijri-month-select').innerHTML = HIJRI_MONTHS_1448.map(m=>`<option value="${m}" ${m===month?'selected':''}>${m}</option>`).join('');
-            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+            document.getElementById('hijri-day-select').innerHTML = Array.from({ length: 30 }, (_, i) =>
+                `<option value="${i + 1}" ${i + 1 === day ? 'selected' : ''}>${i + 1}</option>`
+            ).join('');
+            document.getElementById('hijri-month-select').innerHTML = HIJRI_MONTHS_1448.map(m =>
+                `<option value="${m}" ${m === month ? 'selected' : ''}>${m}</option>`
+            ).join('');
+            safeRefreshIcons();
         }
 
         function saveTaskForm(e) {
@@ -1129,49 +1430,147 @@
             const gradeData = appState.grades[currentGrade];
             const activeId = gradeData.activeTaskId;
             document.getElementById('annual-tasks-list').innerHTML = gradeData.tasks.map((t, idx) => `
-                <div class="p-3 rounded-xl border ${t.id === activeId ? 'bg-gold-100 border-gold-400' : 'bg-ivory-50'} flex justify-between items-center text-sm font-bold">
-                    <div><strong>المهمة ${idx+1} (${t.day} ${t.month} 1448هـ):</strong> ${t.title} ${t.id === activeId ? '<span class="text-xs text-gold-700 bg-gold-200 px-2 py-0.5 rounded mr-2">الحالية</span>' : ''}</div>
-                    <button onclick="switchTask('${t.id}')" class="px-3 py-1 bg-royal-900 text-gold-300 rounded-lg text-xs">عرض</button>
+                <div class="p-3 rounded-xl border ${t.id === activeId ? 'bg-gold-100 border-gold-400' : 'bg-ivory-50'} flex justify-between items-center gap-2 text-sm font-bold">
+                    <div><strong>المهمة ${idx + 1} (${escapeHTML(t.day)} ${escapeHTML(t.month)} ${escapeHTML(t.year || '1448هـ')}):</strong> ${escapeHTML(t.title)} ${t.id === activeId ? '<span class="text-xs text-gold-700 bg-gold-200 px-2 py-0.5 rounded mr-2">الحالية</span>' : ''}</div>
+                    <button type="button" onclick="switchTask('${escapeHTML(t.id)}')" class="px-3 py-1 bg-royal-900 hover:bg-royal-800 text-gold-300 rounded-lg text-xs shrink-0">عرض</button>
                 </div>
             `).join('');
             openModal('annual-log-modal');
         }
 
+        // تبديل فوري للمهمة النشطة مع حفظ مباشر في السحابة
         function switchTask(id) {
-            appState.grades[currentGrade].activeTaskId = id;
+            const gradeData = appState.grades[currentGrade];
+            if (!gradeData) return;
+            gradeData.activeTaskId = id;
             saveAppState(false, true);
             closeModal('annual-log-modal');
             renderAll();
+            showToast('تم تبديل المهمة النشطة وحفظها سحابياً');
         }
 
-        function printGradeReport() { window.print(); }
+        function buildReportHTML() {
+            const task = getActiveTask();
+            const ranked = [...task.teams]
+                .map(t => ({ ...t, total: getTeamTotalScore(t) }))
+                .sort((a, b) => b.total - a.total);
+
+            const rowsHTML = ranked.map((team, idx) => `
+                <tr>
+                    <td style="border:1px solid #d4a024;padding:8px;font-weight:bold;">${idx + 1}</td>
+                    <td style="border:1px solid #d4a024;padding:8px;font-weight:bold;">${escapeHTML(team.name)}</td>
+                    <td style="border:1px solid #d4a024;padding:8px;">${escapeHTML((team.members && team.members.leader) || '—')}</td>
+                    <td style="border:1px solid #d4a024;padding:8px;text-align:center;">${Number(team.scores.quality) || 0}</td>
+                    <td style="border:1px solid #d4a024;padding:8px;text-align:center;">${Number(team.scores.respect) || 0}</td>
+                    <td style="border:1px solid #d4a024;padding:8px;text-align:center;">${Number(team.scores.accuracy) || 0}</td>
+                    <td style="border:1px solid #d4a024;padding:8px;text-align:center;">${Number(team.scores.cooperation) || 0}</td>
+                    <td style="border:1px solid #d4a024;padding:8px;text-align:center;font-weight:bold;">${team.total}</td>
+                </tr>
+            `).join('');
+
+            return `
+                <div style="font-family:'Cairo','Tajawal',sans-serif;color:#083327;">
+                    <h2 style="text-align:center;font-size:20px;font-weight:900;margin-bottom:4px;">منصة الإبداع والتميز في الدراسات الاجتماعية</h2>
+                    <p style="text-align:center;font-size:13px;margin-bottom:14px;">${escapeHTML(GRADE_NAMES[currentGrade])} • المهمة: ${escapeHTML(task.title)} (${escapeHTML(task.day)} ${escapeHTML(task.month)} ${escapeHTML(task.year || '1448هـ')})</p>
+                    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                        <thead>
+                            <tr style="background:#f8f5ec;">
+                                <th style="border:1px solid #d4a024;padding:8px;">الترتيب</th>
+                                <th style="border:1px solid #d4a024;padding:8px;">الفريق</th>
+                                <th style="border:1px solid #d4a024;padding:8px;">القائدة</th>
+                                <th style="border:1px solid #d4a024;padding:8px;">جودة العمل</th>
+                                <th style="border:1px solid #d4a024;padding:8px;">الاحترام</th>
+                                <th style="border:1px solid #d4a024;padding:8px;">صحة المعلومات</th>
+                                <th style="border:1px solid #d4a024;padding:8px;">التعاون</th>
+                                <th style="border:1px solid #d4a024;padding:8px;">المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHTML}</tbody>
+                    </table>
+                    <p style="margin-top:16px;font-size:12px;text-align:center;">مبادرة من إعداد وتنفيذ معلمة المادة فاطمه جرود الحربي • جميع الحقوق محفوظة © 1448هـ</p>
+                </div>
+            `;
+        }
+
+        function printGradeReport() {
+            const reportArea = document.getElementById('printable-report-area');
+            reportArea.innerHTML = buildReportHTML();
+            reportArea.classList.remove('hidden');
+            window.print();
+            setTimeout(() => reportArea.classList.add('hidden'), 500);
+        }
+
         function downloadGradePDF() {
-            html2pdf().from(document.body).save('تقرير_المهام_الادائية.pdf');
+            const reportArea = document.getElementById('printable-report-area');
+            reportArea.innerHTML = buildReportHTML();
+            reportArea.classList.remove('hidden');
+            try {
+                if (typeof html2pdf === 'function') {
+                    html2pdf().from(reportArea).save(`تقرير_${currentGrade}_1448هـ.pdf`).then(() => {
+                        reportArea.classList.add('hidden');
+                    });
+                    return;
+                }
+            } catch (e) {
+                console.error('PDF export error:', e);
+            }
+            reportArea.classList.add('hidden');
+            window.print();
         }
 
-        function openBackupModal() { if (isAdminLoggedIn) openModal('backup-modal'); }
+        function openBackupModal() {
+            if (isAdminLoggedIn) openModal('backup-modal');
+        }
+
         function exportBackupJSON() {
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'backup_platform.json'; a.click();
-        }
-        function importBackupJSON(e) {
-            const r = new FileReader();
-            r.onload = function(evt) {
-                appState = normalizeAppState(JSON.parse(evt.target.result));
-                saveAppState(true, true);
-                renderAll();
-                closeModal('backup-modal');
-            };
-            r.readAsText(e.target.files[0]);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'backup_platform_social_1448.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
-        function openModal(id) { document.getElementById(id).classList.add('flex'); document.getElementById(id).classList.remove('hidden'); if (window.lucide) { try { lucide.createIcons(); } catch (e) {} } }
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex'); }
+        function importBackupJSON(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = function(evt) {
+                try {
+                    appState = normalizeAppState(evt.target.result);
+                    saveAppState(true, true);
+                    renderAll();
+                    closeModal('backup-modal');
+                } catch (err) {
+                    console.error('Import JSON error:', err);
+                    showToast('⚠️ تعذر قراءة ملف النسخة الاحتياطية.');
+                }
+            };
+            r.readAsText(file);
+            e.target.value = '';
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('flex');
+            el.classList.remove('hidden');
+            safeRefreshIcons();
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
 
         window.addEventListener('DOMContentLoaded', () => {
             renderAll();
-            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
-            loadFromCloud();
+            safeRefreshIcons();
+            loadFromCloud({ silent: false });
+            startAutoSync();
         });
     </script>
 </body>
