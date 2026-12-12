@@ -231,6 +231,9 @@
                                 <button type="button" onclick="editCurrentTask()" class="admin-only hidden inline-flex items-center gap-1 text-xs font-bold text-royal-800 hover:text-gold-700 bg-ivory-200 px-2.5 py-1 rounded-lg transition">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i> تعديل المهمة والتاريخ
                                 </button>
+                                <button type="button" onclick="deleteTaskById(getActiveTask().id)" class="admin-only hidden inline-flex items-center gap-1 text-xs font-bold text-red-700 hover:text-white bg-red-50 hover:bg-red-600 border border-red-300 px-2.5 py-1 rounded-lg transition">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> حذف المهمة
+                                </button>
                             </div>
                             <h2 id="current-task-title" class="text-lg sm:text-2xl font-black text-royal-950 mt-1">المفهوم الجغرافي والخريطة وعناصرها الأساسية</h2>
                         </div>
@@ -741,12 +744,10 @@
                         }
                         updateCloudBadge('synced', 'متصل ومُحدّث سحابياً');
                     } else if (!hasLoadedCloudOnce) {
-                        // في حال كان الحقل تالفاً ولا يمكن تحليله، نكتفي بالحالة المحلية ولا نمسح شيئاً
                         hasLoadedCloudOnce = true;
                         updateCloudBadge('error', 'تم الإبقاء على النسخة المحلية الآمنة');
                     }
                 } else {
-                    // السجل غير موجود في الجدول بعد: ننشئه فقط إذا لم نحمّل بيانات مسبقة
                     if (!hasLoadedCloudOnce) {
                         await pushToCloud(false);
                         hasLoadedCloudOnce = true;
@@ -856,6 +857,46 @@
             return gradeData.tasks.find(t => t.id === gradeData.activeTaskId) || gradeData.tasks[0];
         }
 
+        // حذف أي مهمة (حالية أو من سجل المهام السنوي) للصف الحالي مع الحفاظ على وجود مهمة نشطة دائماً
+        function deleteTaskById(taskId) {
+            if (!isAdminLoggedIn) {
+                showToast('يرجى تسجيل الدخول كمعلمة مالكة لحذف المهام.');
+                return;
+            }
+            const gradeData = appState.grades[currentGrade];
+            if (!gradeData || !Array.isArray(gradeData.tasks)) return;
+
+            const targetTask = gradeData.tasks.find(t => t.id === taskId);
+            if (!targetTask) return;
+
+            const remainingTasks = gradeData.tasks.filter(t => t.id !== taskId);
+
+            if (remainingTasks.length === 0) {
+                const freshTask = createDefaultTask(currentGrade);
+                gradeData.tasks = [freshTask];
+                gradeData.activeTaskId = freshTask.id;
+                saveAppState(false, true);
+                renderAll();
+                if (document.getElementById('annual-log-modal') && !document.getElementById('annual-log-modal').classList.contains('hidden')) {
+                    openAnnualLogModal();
+                }
+                showToast('تم حذف المهمة وتهيئة مهمة جديدة تلقائياً وحفظها سحابياً.');
+                return;
+            }
+
+            gradeData.tasks = remainingTasks;
+            if (gradeData.activeTaskId === taskId) {
+                gradeData.activeTaskId = remainingTasks[0].id;
+            }
+
+            saveAppState(false, true);
+            renderAll();
+            if (document.getElementById('annual-log-modal') && !document.getElementById('annual-log-modal').classList.contains('hidden')) {
+                openAnnualLogModal();
+            }
+            showToast(`تم حذف المهمة «${targetTask.title}» وحفظ التغيير سحابياً.`);
+        }
+
         function getTeamTotalScore(team) {
             const s = (team && team.scores) ? team.scores : {};
             return (Number(s.quality) || 0)
@@ -961,7 +1002,7 @@
                 const ansHash = await hashString(document.getElementById('recovery-answer-input').value.trim().toLowerCase());
                 if (ansHash === authData.securityAnswerHash) {
                     authData.passwordHash = await hashString(document.getElementById('recovery-new-password').value);
-                    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authData));
+                    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authRecord));
                     isAdminLoggedIn = true;
                     closeModal('auth-modal');
                     updateAuthUI();
@@ -1432,10 +1473,17 @@
             document.getElementById('annual-tasks-list').innerHTML = gradeData.tasks.map((t, idx) => `
                 <div class="p-3 rounded-xl border ${t.id === activeId ? 'bg-gold-100 border-gold-400' : 'bg-ivory-50'} flex justify-between items-center gap-2 text-sm font-bold">
                     <div><strong>المهمة ${idx + 1} (${escapeHTML(t.day)} ${escapeHTML(t.month)} ${escapeHTML(t.year || '1448هـ')}):</strong> ${escapeHTML(t.title)} ${t.id === activeId ? '<span class="text-xs text-gold-700 bg-gold-200 px-2 py-0.5 rounded mr-2">الحالية</span>' : ''}</div>
-                    <button type="button" onclick="switchTask('${escapeHTML(t.id)}')" class="px-3 py-1 bg-royal-900 hover:bg-royal-800 text-gold-300 rounded-lg text-xs shrink-0">عرض</button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="switchTask('${escapeHTML(t.id)}')" class="px-3 py-1 bg-royal-900 hover:bg-royal-800 text-gold-300 rounded-lg text-xs">عرض</button>
+                        <button type="button" onclick="deleteTaskById('${escapeHTML(t.id)}')" title="حذف المهمة" aria-label="حذف المهمة" class="admin-only ${isAdminLoggedIn ? '' : 'hidden'} px-2.5 py-1 bg-red-600 hover:bg-red-500 text-white rounded-lg text-xs inline-flex items-center gap-1">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>حذف</span>
+                        </button>
+                    </div>
                 </div>
             `).join('');
             openModal('annual-log-modal');
+            safeRefreshIcons();
         }
 
         // تبديل فوري للمهمة النشطة مع حفظ مباشر في السحابة
